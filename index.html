@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Teyvat Guide</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">✦ TEYVAT GUIDE</div><div class="sub">Отряды · Сборки · Гайды</div></header>
+<nav><button class="tab active" data-page="teams">Отряды</button><button class="tab" data-page="builds">Сборки</button><button class="tab" data-page="roster">Мои герои</button></nav>
+<main>
+<section id="teams" class="page active">
+<h1>Подбор отряда</h1><p class="muted">Выбери персонажа — подберём команду и объясним синергию.</p>
+<input id="searchTeam" placeholder="Поиск персонажа…">
+<div id="teamCharacters" class="character-grid"></div>
+<div id="teamResult"></div>
+</section>
+<section id="builds" class="page">
+<h1>Сборки персонажей</h1><p class="muted">Оружие, артефакты и приоритет талантов.</p>
+<input id="searchBuild" placeholder="Поиск персонажа…">
+<div id="buildList"></div>
+</section>
+<section id="roster" class="page">
+<h1>Мои герои</h1><p class="muted">Отметь персонажей, которыми владеешь. Подбор отрядов сможет учитывать твой ростер.</p>
+<div id="rosterGrid" class="character-grid"></div><button id="saveRoster" class="primary">Сохранить ростер</button><p id="savedMsg" class="muted"></p>
+</section>
+</main>
+<footer>Фанатский справочник · Неофициальный проект</footer>
+<script src="app.js"></script>
+</body></html>
