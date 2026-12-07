@@ -1,9 +1,9 @@
 let data=[];let selected='flins';let owned=new Set(JSON.parse(localStorage.getItem('teyvatRoster')||'[]'));
 const $=id=>document.getElementById(id);const modes={abyss:'Бездна',world:'Открытый мир',boss:'Боссы'};
-// Official in-game asset naming, served by the public Enka asset mirror.
+// Enka UI icon names. Side portraits use the verified UI_AvatarIcon_Side_ prefix.
 const avatarTokens={flins:'Flins',ineffa:'Ineffa',columbina:'Columbina',sucrose:'Sucrose',bennett:'Bennett',xiangling:'Xiangling',xingqiu:'Xingqiu',kazuha:'Kazuha',fischl:'Fischl',keqing:'Keqing',yaoyao:'Yaoyao',sara:'Sara',raiden:'Shougun'};
-const avatarUrl=id=>`https://enka.network/ui/UI_Gacha_AvatarImg_${avatarTokens[id]||id}.png`;
-const iconUrl=id=>`https://enka.network/ui/UI_AvatarIcon_${avatarTokens[id]||id}.png`;
+const avatarUrl=id=>`https://enka.network/ui/UI_AvatarIcon_Side_${avatarTokens[id]||id}.png`;
+const iconUrl=id=>`https://enka.network/ui/UI_AvatarIcon_Side_${avatarTokens[id]||id}.png`;
 const elementMark={Пиро:'♨',Гидро:'◈',Электро:'ϟ',Крио:'❄',Анемо:'➤',Дендро:'❧',Гео:'⬡'};
 function safeImg(url,cls='',alt=''){return `<img class="${cls}" src="${url}" alt="${alt}" loading="lazy" onerror="this.style.display='none'">`}
 function card(c,kind){let active=(kind==='pick'&&selected===c.id)||(kind==='owned'&&owned.has(c.id));return `<button class="char-card ${active?'selected':''}" data-kind="${kind}" data-id="${c.id}"><span class="rarity">${'★'.repeat(c.rarity)}</span><div class="char-art"><span class="fallback">${elementMark[c.el]||'✦'}</span>${safeImg(avatarUrl(c.id),'','')}</div><div class="char-info"><b>${c.name}</b><small>${c.el} · ${c.weapon}</small></div></button>`}
