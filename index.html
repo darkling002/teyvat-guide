@@ -1,9 +1,48 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Teyvat Guide</title><script src="https://telegram.org/js/telegram-web-app.js"></script><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="logo">✦ TEYVAT GUIDE <small>v2.0</small></div><div class="tagline">Твой помощник по отрядам и сборкам</div></header>
-<nav><button class="tab active" data-tab="teams">Отряды</button><button class="tab" data-tab="builds">Билды</button><button class="tab" data-tab="roster">Мой ростер</button></nav>
-<main>
-<section id="teams" class="page active"><h1>Подбор отряда</h1><p class="muted">Выбери героя и тип контента. Отряды учитывают отмеченных тобой персонажей.</p>
-<div class="filters"><input id="teamSearch" placeholder="Найти персонажа"><select id="mode"><option value="all">Любой контент</option><option value="abyss">Бездна</option><option value="world">Открытый мир</option><option value="boss">Боссы</option></select></div><div id="characterGrid" class="grid"></div><div id="teamOutput"></div></section>
-<section id="builds" class="page"><h1>База билдов</h1><p class="muted">Оружие, артефакты, характеристики, таланты и ротации.</p><input id="buildSearch" placeholder="Поиск по имени или стихии"><div id="buildOutput"></div><p class="note">Сборки — стартовые рекомендации. Проверяй условия команды и актуальные обновления в источниках теориикрафта.</p></section>
-<section id="roster" class="page"><h1>Мои персонажи</h1><p class="muted">Отметь героев, которые есть на аккаунте. Ростер сохраняется на этом устройстве.</p><input id="rosterSearch" placeholder="Поиск персонажа"><div id="rosterGrid" class="grid"></div><button id="saveRoster" class="gold">Сохранить ростер</button><p id="rosterStatus" class="muted"></p></section>
-</main><footer>Неофициальный фанатский справочник · Genshin Impact принадлежит HoYoverse</footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e9e4d8"><title>Teyvat Guide — путеводитель по Тейвату</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://enka.network"><link rel="preconnect" href="https://gi.yatta.moe">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <div class="brand-mark">✦</div>
+    <div class="brand-copy"><div class="brand-name">TEYVAT <span>GUIDE</span></div><div class="brand-sub">ТВОЙ ПУТЕВОДИТЕЛЬ ПО ТЕЙВАТУ</div></div>
+    <div class="version">v2.1</div>
+  </header>
+  <section class="welcome">
+    <div class="welcome-copy"><div class="eyebrow">АТЛАС ПРИКЛЮЧЕНИЙ</div><h1>Собери свой<br><em>идеальный отряд</em></h1><p>Персонажи, билды и тактики для любого путешествия.</p></div>
+    <div class="welcome-sigil" aria-hidden="true">✧</div>
+  </section>
+  <nav class="tabs" aria-label="Разделы">
+    <button class="tab active" data-tab="teams"><span>♧</span> Отряды</button>
+    <button class="tab" data-tab="builds"><span>⚒</span> Билды</button>
+    <button class="tab" data-tab="roster"><span>✦</span> Мой ростер</button>
+  </nav>
+  <main>
+    <section id="teams" class="page active">
+      <div class="section-heading"><div><div class="eyebrow">ПОДБОР КОМАНДЫ</div><h2>Кого возьмём в путь?</h2></div><span class="heading-star">✧</span></div>
+      <p class="intro">Выбери персонажа и тип контента — подберём подходящий отряд.</p>
+      <div class="filters"><label class="searchbox"><span>⌕</span><input id="teamSearch" placeholder="Поиск персонажа"></label><select id="mode"><option value="all">Любой контент</option><option value="abyss">Бездна</option><option value="world">Открытый мир</option><option value="boss">Боссы</option></select></div>
+      <div id="characterGrid" class="character-grid"></div><div id="teamOutput"></div>
+    </section>
+    <section id="builds" class="page">
+      <div class="section-heading"><div><div class="eyebrow">ЗНАНИЯ ПУТЕШЕСТВЕННИКА</div><h2>Библиотека билдов</h2></div><span class="heading-star">✧</span></div>
+      <p class="intro">Оружие, артефакты, характеристики и пример ротации.</p>
+      <label class="searchbox full"><span>⌕</span><input id="buildSearch" placeholder="Найти персонажа или стихию"></label>
+      <div id="buildOutput"></div><p class="note">Рекомендации — ориентир для сборки. Оптимальный выбор зависит от команды, созвездий и характеристик.</p>
+    </section>
+    <section id="roster" class="page">
+      <div class="section-heading"><div><div class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</div><h2>Мои персонажи</h2></div><span class="heading-star">✧</span></div>
+      <p class="intro">Отметь героев со своего аккаунта — подбор отрядов учтёт твой ростер.</p>
+      <label class="searchbox full"><span>⌕</span><input id="rosterSearch" placeholder="Поиск персонажа"></label>
+      <div id="rosterGrid" class="character-grid"></div><button id="saveRoster" class="primary-button">Сохранить мой ростер <span>✦</span></button><p id="rosterStatus" class="status"></p>
+    </section>
+  </main>
+  <footer><span>✧</span> Неофициальный фанатский справочник · Genshin Impact принадлежит HoYoverse</footer>
+  <script src="app.js"></script>
+</body></html>
